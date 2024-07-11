@@ -42,7 +42,7 @@ public class SingleLinkedList<T>
 ```
 
 # FrontPush
-head가 null일 때 head의 다음에 새로운 노드를 추가하고 head.next를 새로운 노드를 가리키게 한다.  
+head가 null일 때 head의 다음에 새로운 노드를 생성하고 head.next를 새로운 노드를 가리키게 한다.  
 
 
 ![Single Linked List-FrontPush](https://github.com/hwi4033/Data-Structure/assets/163123100/8c45c264-c2fe-4dfc-932a-33ede3c10af4)  
@@ -74,6 +74,61 @@ public void PushFront(T data)
 }
 ```
 
+
+# PushBack
+head가 null일 때 head의 다음에 새로운 노드를 생성하고 head.next를 새로운 노드를 가리키게 한다.  
+
+// 그림
+
+head가 null이 아닐 떄 순회용 포인터를 생성하여 head부터 각 노드를 탐색하도록 한 후,  
+next가 null을 가리키면 다음에 새로운 노드를 생성하고 순회용 포인터의 next를 새로운 노드를 가리키게 한다.  
+
+// 그림
+
+
+
+```
+public void PushBack(T data)
+{
+    if (head == null)
+    {
+        head = new Node();
+        head.data = data;
+        head.next = null;
+    }
+    else
+    {
+        Node currentNode = head;
+
+        if (currentNode.next == null)
+        {
+            Node newNode = new Node();
+
+            newNode.data = data;
+            currentNode.next = newNode;
+        }
+        else
+        {
+            while (currentNode.next != null)
+            {
+                currentNode = currentNode.next;
+            }
+
+            Node newNode = new Node();
+            newNode.data = data;
+            currentNode.next = newNode;
+        }
+    }
+
+    size++;
+}
+```
+
+
+# RemoveFront
+head가 null일 때 예외 처리한다.  
+
+head가 null이 아닐 때 head에 head.next를 가리키게 하여 
 
 # Show
 순회용 포인터를 만들어 head부터 데이터 값을 출력하고 순회용 포인터의 next 값에 현재 노드의 next 값을 넣는다.  
