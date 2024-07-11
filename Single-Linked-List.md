@@ -128,7 +128,69 @@ public void PushBack(T data)
 # RemoveFront
 head가 null일 때 예외 처리한다.  
 
-head가 null이 아닐 때 head에 head.next를 가리키게 하여 
+head가 null이 아닐 때 head에 head.next를 가리키게 하여 기존 head.next의 노드의 참조를 끊는다.
+
+// 그림
+
+```
+public void RemoveFront()
+{
+    if (head == null)
+    {
+        Console.WriteLine("Linked List is Empty");
+    }
+    else
+    {
+        head = head.next;
+
+        size--;
+    }
+}
+```
+
+# RemoveBack
+head가 null일 때 예외 처리한다.  
+
+head.next.next(노드가 하나 존재)가 null일 때 head가 null을 가리키게 한다.  
+
+순회용 포인터와 순회 이전 포인터를 생성해 각 노드를 순회해 순회용 포인터의 next가 null이면  
+순회 이전 포인터의 next가 순회용 포인터의 next를 가리키게 한다.  
+
+
+// 그림
+
+
+```
+public void RemoveBack()
+{
+    if (head == null)
+    {
+        Console.WriteLine("Linked List is Empty");
+    }
+    else
+    {
+        if (size == 1)
+        {
+            head = null;
+        }
+        else
+        {
+            Node currentNode = head;
+            Node previousNode = currentNode;
+
+            while (currentNode.next != null)
+            {
+                previousNode = currentNode;
+                currentNode = currentNode.next;
+            }
+
+            previousNode.next = currentNode.next;
+        }
+
+        size--;
+    }
+}
+```
 
 # Show
 순회용 포인터를 만들어 head부터 데이터 값을 출력하고 순회용 포인터의 next 값에 현재 노드의 next 값을 넣는다.  
