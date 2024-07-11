@@ -41,7 +41,7 @@ public class SingleLinkedList<T>
 // 노드는 data와 next 값을 가지며, 단일 연결 리스트는 head와 노드의 갯수인 size를 가진다.
 ```
 
-# FrontPush
+# PushFront
 head가 null일 때 head의 다음에 새로운 노드를 생성하고 head.next를 새로운 노드를 가리키게 한다.  
 
 
