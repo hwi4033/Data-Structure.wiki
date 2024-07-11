@@ -42,4 +42,13 @@ public class DoubleLinkedList<T>
     }
 }
 ```
- 
+
+
+# PushFront
+head가 null일 때 새로운 노드를 생성한 후 head와 tail이 새로운 노드를 가리키게 한다.  
+
+
+// 그림
+
+
+head가 null이 아닐 때 새로운 노드를 생성한 후 새로운 노드의 next
