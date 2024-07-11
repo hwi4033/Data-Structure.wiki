@@ -9,7 +9,10 @@
 리스트의 경우 배열과 달리 연속적인 메모리 공간을 가지고 있지 않고  
 각 노드들을 참조하는 형태이기 때문에 새로운 노드를 추가, 삭제하는 과정이 상대적으로 빠르다.  
 
-![Single Linked List](https://github.com/hwi4033/Data-Structure/assets/163123100/a3a390b5-8131-489f-b38f-1bce48500760)
+
+![Single Linked List](https://github.com/hwi4033/Data-Structure/assets/163123100/3fca74c9-6b6f-457d-be63-d9f7336a7e52)
+
+
 
 ```
 public class SingleLinkedList<T>
@@ -38,4 +41,59 @@ public class SingleLinkedList<T>
 // 노드는 data와 next 값을 가지며, 단일 연결 리스트는 head와 노드의 갯수인 size를 가진다.
 ```
 
+# FrontPush
+head가 null일 때 head의 다음에 새로운 노드를 추가하고 head.next를 새로운 노드를 가리키게 한다.  
 
+
+![Single Linked List-FrontPush](https://github.com/hwi4033/Data-Structure/assets/163123100/8c45c264-c2fe-4dfc-932a-33ede3c10af4)  
+  
+head가 null이 아닐 때 head의 다음에 새로운 노드를 추가하고 새로운 노드의 next를 head.next를 가리키게 하고   
+head.next를 새로운 노드를 가리키게 한다.  
+
+![Single Linked List-FrontPush02](https://github.com/hwi4033/Data-Structure/assets/163123100/773d18f9-2fbe-48b3-8869-e9f863acf7ad)  
+
+
+```
+public void PushFront(T data)
+{
+    if (head == null)
+    {
+        head = new Node();
+        head.data = data;
+        head.next = null;
+    }
+    else
+    {
+        Node newNode = new Node();
+        newNode.data = data;
+        newNode.next = head;
+        head = newNode;
+    }
+
+    size++;
+}
+```
+
+
+# Show
+순회용 포인터를 만들어 head부터 데이터 값을 출력하고 순회용 포인터의 next 값에 현재 노드의 next 값을 넣는다.  
+노드의 next 값이 null이 나오면 종료한다.  
+
+
+```
+public void Show()
+{
+    Node currentNode = head;
+    while (currentNode != null)
+    {
+        Console.WriteLine(currentNode.data);
+
+        currentNode = currentNode.next;
+    }
+}
+
+// currentNode에 head를 대입한 후 반복문을 통해 data 값을 출력한 후 currentNode에 currentNode.next를 대입한다.  
+```
+
+
+# 
