@@ -78,12 +78,11 @@ public void PushFront(T data)
 # PushBack
 head가 null일 때 head의 다음에 새로운 노드를 생성하고 head.next를 새로운 노드를 가리키게 한다.  
 
-// 그림
-
 head가 null이 아닐 떄 순회용 포인터를 생성하여 head부터 각 노드를 탐색하도록 한 후,  
 next가 null을 가리키면 다음에 새로운 노드를 생성하고 순회용 포인터의 next를 새로운 노드를 가리키게 한다.  
 
-// 그림
+
+![Single Linked List-PushBack](https://github.com/user-attachments/assets/3aaac6f6-795e-4e0d-9dac-fcbb9bcd1526)
 
 
 
@@ -130,7 +129,10 @@ head가 null일 때 예외 처리한다.
 
 head가 null이 아닐 때 head에 head.next를 가리키게 하여 기존 head.next의 노드의 참조를 끊는다.
 
-// 그림
+
+![Single Linked List-RemoveFront](https://github.com/user-attachments/assets/d9a73938-d6a6-4721-8756-d2cd5d6dbc9b)
+
+
 
 ```
 public void RemoveFront()
@@ -151,13 +153,16 @@ public void RemoveFront()
 # RemoveBack
 head가 null일 때 예외 처리한다.  
 
+
 head.next.next(노드가 하나 존재)가 null일 때 head가 null을 가리키게 한다.  
+
 
 순회용 포인터와 순회 이전 포인터를 생성해 각 노드를 순회해 순회용 포인터의 next가 null이면  
 순회 이전 포인터의 next가 순회용 포인터의 next를 가리키게 한다.  
 
 
-// 그림
+![Single Linked List-RemoveBack](https://github.com/user-attachments/assets/41978031-25a7-44d7-ad74-e86840e0f2fe)
+
 
 
 ```
