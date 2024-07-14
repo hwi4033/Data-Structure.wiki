@@ -57,3 +57,71 @@ public void Concat(char[] content)
     array = newArray;
 }
 ```
+
+# Show
+
+```
+public void Show()
+{
+    for (int i = 0; i < array.Length; i++)
+    {
+        Console.Write(array[i]);
+    }
+
+    Console.WriteLine();
+}
+```
+
+# Indexof
+찾고자하는 문자를 인수로 전달받아 반복문을 통해 해당 문자가 있으면 문자 값을 반환하고  
+없으면 에러 값을 반환한다.  
+
+```
+public int IndexOf(char alphabet)
+{
+    for (int i = 0; i < array.Length; i++)
+    {
+        if (array[i] == alphabet)
+        {
+            return i;
+        }
+    }
+
+    return -99999;
+}
+```
+
+# Equals
+배열이 비어있으면 false를 반환한다.  
+
+배열의 길이 (널 문자 미포함)와 전달받은 인수의 길이가 다르면 false를 반환한다.  
+
+배열의 요소와 전달받은 인수의 요소를 비교해 하나라도 다르면 false를 반환,  
+모두 같다면 true를 반환한다.  
+
+
+```
+public bool Equals(char[] content)
+{
+    if (array == null)
+    {
+        return false;
+    }
+    else if (array.Length - 1 != content.Length)
+    {
+        return false;
+    }
+    else
+    {
+        for (int i = 0; i < array.Length - 1; i++)
+        {
+            if (array[i] != content[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+```
