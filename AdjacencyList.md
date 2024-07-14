@@ -54,7 +54,7 @@ public void Insert(T data)
 ```
 
 # Connect
-
+Connect 함수 호출 시 간선이 양방향으로 연결되도록 구현한다.
 
 ```
 public void Connect(int u, int v)
@@ -73,5 +73,27 @@ public void Connect(int u, int v)
 
     list[u] = new Node(vertex[v], list[u]);
     list[v] = new Node(vertex[u], list[v]);
+}
+```
+
+# Show
+```
+public void Show()
+{
+    for (int i = 0; i < size; i++)
+    {
+        Console.Write("[" + i + "]" + " : " + vertex[i]);
+
+        Node currentNode = list[i];
+
+        while (currentNode != null)
+        {
+            Console.Write(" -> " + currentNode.data);
+
+            currentNode = currentNode.next;
+        }
+
+        Console.WriteLine();
+    }
 }
 ```
